@@ -11,19 +11,20 @@
             class="flex justify-between px-10 py-6 items-center bg-slate-900">
             <div>
                 <img src="assets/logo-claro.svg" alt class="w-20">
-                <img src="assets/logo-oscuro.svg" alt class="w-20">
             </div>
-            <nav class="space-x-3 font-medium text-white">
+            <nav class="space-x-3 font-medium text-white hidden md:block">
                 <a href>Servicios</a>
                 <a href>Cómo funciona</a>
                 <a href class="bg-amber-300 p-3 rounded-3xl text-slate-900">Pide
                     Cita</a>
             </nav>
+            <img src="assets/icono-menu.svg" alt="" class="md:hidden">
         </header>
         <main>
             <section class=" min-h-screen px-9 pt-15 md:px-[10vh]">
                 <div class="md:grid md:grid-cols-2">
-                    <div class="md:max-w-[70%] md:flex md:flex-col md:justify-center">
+                    <div
+                        class="md:max-w-[70%] md:flex md:flex-col md:justify-center">
                         <p
                             class="text-blue-600 font-bold bg-blue-200 rounded-2xl w-[36vh] px-4 py-1 md:min-w-[55%]">Taller
                             abierto de lunes a sábado</p>
@@ -110,7 +111,8 @@
                     </div>
                 </div>
             </section>
-            <section class="min-h-screen px-9 pt-15 bg-slate-900 md:px-[10vh]">
+            <section
+                class=" px-9 pt-15 pb-15 bg-slate-900 md:px-[10vh] md:min-h-[55vh]">
                 <h3 class="text-4xl font-bold py-4 text-white">Así de fácil</h3>
                 <div class="md:grid md:grid-cols-3">
                     <div class="flex my-10 md:flex-col">
@@ -148,15 +150,150 @@
                 </div>
             </section>
             <section>
-                <div class=" px-9 md:flex md:gap-3 bg-amber-300 md:justify-center md:items-center">
-                    <div>
-                        <img src="assets/taller.svg" alt="" class="md:min-w-[60vh]">
+                <div
+                    class=" px-9 min-h-full md:flex md:gap-10  md:justify-center md:items-center">
+                    <div class="mt-23 mb-23">
+                        <img src="assets/taller.svg" alt
+                            class="md:min-w-[60vh]">
                     </div>
                     <div>
-                        <h3>Mecanicos que te explican que falla</h3>
+                        <h3
+                            class="font-bold text-2xl max-w-[28vh] mb-2 md:max-w-[40vh]">Mecanicos
+                            que te explican que falla</h3>
+                        <p class="text-mist-500 mb-5 md:max-w-[59vh]">Cada
+                            reparacion acaba con
+                            una nota sencilla: que encontramos, que cambiamos y
+                            cuando toca la proxima revision.</p>
+                        <div class="flex gap-x-3 mb-3">
+                            <img src="assets/icono-check.svg" alt>
+                            <p>presupuesto cerrado antes de empezar</p>
+                        </div>
+                        <div class="flex gap-x-3 mb-3">
+                            <img src="assets/icono-check.svg" alt>
+                            <p>presupuesto cerrado antes de empezar</p>
+                        </div>
+                        <div class="flex gap-x-3 mb-3">
+                            <img src="assets/icono-check.svg" alt>
+                            <p>presupuesto cerrado antes de empezar</p>
+                        </div>
+                        <a href
+                            class="inline-block mt-8 bg-blue-700 rounded-2xl  px-5 py-3 my-4 md:my-4 text-center text-amber-50 font-medium">Reserva
+                            tu revision</a>
                     </div>
                 </div>
             </section>
+            <section class="px-9 bg-blue-700 min-h-full pt-15 pb-15">
+                <div
+                    class="flex flex-col items-center md:flex-row md:justify-between">
+                    <div>
+                        <h3
+                            class="text-[28px] text-center font-bold text-white">Primera
+                            revision con 10 % de descuento</h3>
+                        <p class="text-gray-400 mt-3">Valido hasta fin de mes
+                            para clientes nuevos</p>
+                    </div>
+                    <div>
+                        <a href
+                            class="inline-block bg-yellow-200 rounded-2xl  px-5 py-3 my-4 md:my-0 text-center text-black font-medium">Quiero
+                            mi descuento</a>
+                    </div>
+                </div>
+            </section>
+            <section class="px-9 pt-15 pb-15 md:grid md:grid-cols-2">
+                <div>
+                    <h2 class="font-bold text-4xl mb-3">Pide cita</h2>
+                    <p class="text-gray-400 mb-5">Cuentanos que le pasa a tu
+                        bici y
+                        te respondemos en menos de 24 horas</p>
+                    <div class="mt-4 mb-4">
+                        <p class="text-gray-400">Direccion</p>
+                        <p class="font-bold">Calle del carril, 12 Madrid</p>
+                    </div>
+                    <div class="mt-4 mb-4">
+                        <p class="text-gray-400">Horario</p>
+                        <p class="font-bold">Lunes a sabado, de 9:30 a 19:30</p>
+                    </div>
+                    <div class="mt-4 mb-4">
+                        <p class="text-gray-400">Telefono</p>
+                        <p class="font-bold">910 555 012</p>
+                    </div>
+                </div>
+                <div>
+                    <form
+                        class="mt-10 space-y-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:mt-0"
+                        action="#"
+                        method="post">
+                        <div><label for="nombre"
+                                class="mb-2 block text-sm font-bold text-slate-900">Nombre</label><input
+                                id="nombre" name="nombre" type="text"
+                                autocomplete="name" placeholder="Tu nombre"
+                                required
+                                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200">
+                        </div>
+                        <div><label for="correo"
+                                class="mb-2 block text-sm font-bold text-slate-900">Correo
+                                electrónico</label><input id="correo"
+                                name="correo"
+                                type="email" autocomplete="email"
+                                placeholder="tu@correo.com" required
+                                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200">
+                        </div>
+                        <div><label for="servicio"
+                                class="mb-2 block text-sm font-bold text-slate-900">Servicio</label><select
+                                id="servicio"
+                                name="servicio"
+                                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200">
+                                <option>Reparación
+                                    rápida</option>
+                            </select></div>
+                        <div><label for="mensaje"
+                                class="mb-2 block text-sm font-bold text-slate-900">Mensaje</label><textarea
+                                id="mensaje"
+                                name="mensaje" rows="4"
+                                placeholder="¿Qué le pasa a tu bici?"
+                                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200"></textarea>
+                        </div>
+                        <label for="privacidad"
+                            class="flex items-start gap-3 text-sm text-gray-600"><input
+                                id="privacidad"
+                                name="privacidad" type="checkbox" required
+                                class="mt-1 accent-blue-700"><span>Acepto que
+                                Biciclo use mis datos para
+                                responderme.</span></label>
+                        <button type="submit"
+                            class="w-full rounded-xl bg-blue-700 px-6 py-3 font-bold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300">Enviar
+                            solicitud</button>
+                    </form>
+                </div>
+            </section>
         </main>
+        <footer class="px-9 bg-slate-900 min-h-full pt-12 pb-12">
+            <div class="md:grid md:grid-cols-4">
+                <div>
+                    <img src="assets/logo-claro.svg" alt>
+                    <p class="text-gray-500">Taller y tienda de bicicletas
+                        urbanas en Madrid.</p>
+                </div>
+                <div class="mt-8 mb-8">
+                    <h3 class="font-bold text-white">Servicios</h3>
+                    <p class="text-gray-500">Reparación</p>
+                    <p class="text-gray-500">Revision</p>
+                    <p class="text-gray-500">Alquiler</p>
+                </div>
+                <div class="mt-8 mb-8">
+                    <h3 class="font-bold text-white">Empresa</h3>
+                    <p class="text-gray-500">Como funciona</p>
+                </div>
+                <div class="mt-8 mb-8">
+                    <h3 class="font-bold text-white">Siguenos</h3>
+                    <p class="text-gray-500">Instagram</p>
+                    <p class="text-gray-500">Youtube</p>
+                    <p class="text-gray-500">WhatsApp</p>
+                </div>
+            </div>
+            <div
+                class="mt-10 border-t border-slate-700 py-5 text-center text-sm text-gray-400">©
+                2026 Biciclo · Calle del Carril, 12</div>
+        </footer>
     </body>
 </html>
