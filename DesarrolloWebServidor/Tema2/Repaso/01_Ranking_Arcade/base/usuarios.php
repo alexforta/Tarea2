@@ -5,6 +5,6 @@ declare(strict_types=1);
 $usuarios = [
     'jugador@centro.test' => [
         'nombre' => 'Jugador',
-        'password_hash' => '$2y$12$dnf9johB8ES0BGW/3Ve6KuTC3j9YXtxYbUy0ZdVP3KkJiJUni4f7u'
+        'password_hash' => '$2y$10$d3p4kK1zFxGm/yp8AZNxeeZfLF71gGyClr9nltLqgq/C8/mNGeG5m'
     ]
 ];

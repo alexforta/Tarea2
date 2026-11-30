@@ -9,5 +9,20 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // TODO: vaciar $_SESSION.
+$_SESSION = [];
 // TODO: eliminar la cookie de sesión PHP (con los parámetros de la sesión).
+if (ini_get('session.use_cookies')) {
+    $parametros = session_get_cookie_params();
+    setcookie(session_name(), '', [
+        'expires' => time() - 3600,
+        'path' => $parametros['path'],
+        'domain' => $parametros['domain'],
+        'secure' => $parametros['secure'],
+        'httponly' => $parametros['httponly'],
+        'samesite' => $parametros['samesite'] ?? 'Lax'
+    ]);
+}
 // TODO: destruir la sesión y redirigir a login.php.
+session_destroy();
+header('Location: login.php');
+exit;

@@ -21,7 +21,20 @@ function e(string $valor): string
 
 try {
   $repo = new PartidaRepositorio(conectar());
+  $accion = $_POST['accion'] ?? '';
   // TODO: POST accion=guardar (alias, juego, puntos) y accion=preferencia (filtro).
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($accion === 'guardar') {
+      $repo->guardar(
+        (string) ($_POST['alias'] ?? ''),
+        (string) ($_POST['juego'] ?? ''),
+        (int) ($_POST['puntos'] ?? '')
+      );
+    } elseif ($accion === 'preferencia') {
+      $filtroPOST = $_POST['filtro'] ?? '';
+      $ranking = $repo->listar($filtroPOST);
+    }
+  }
   // TODO: cookie arcade_juego (7 dias), o eliminar con filtro=todos.
   // En operaciones correctas, redirigir a index.php.
   // TODO: validar $_COOKIE["arcade_juego"] y llamar a $repo->listar(...).
