@@ -23,7 +23,7 @@ class ResenaRepositorio
         // TODO: INNER JOIN resena/videojuego; ORDER BY resena.id DESC.
         // Si hay filtro, WHERE videojuego.plataforma = ? y execute([$plataforma]).
         $resenasMostrar = [];
-        if ($plataforma === null) {
+        if ($plataforma === 'todas') {
             $resenasMostrar = $this->pdo->query(
                 'SELECT r.id, r.autor, r.nota, r.comentario, v.titulo, v.plataforma FROM resena r INNER JOIN videojuego v ON r.videojuego_id = v.id ORDER BY r.id DESC'
             )->fetchAll();
@@ -42,15 +42,23 @@ class ResenaRepositorio
         // TODO: SELECT para comprobar que existe el videojuego.
         // Si no existe, return false; si existe, INSERT preparado y return true.
 
-        $stmt = $this->pdo->prepare(
-            'INSERT INTO resena (videojuego_Id, autor, nota, comentario) VALUES (:videojuegoId, :autor, :nota, :comentario)'
-        );
-        $stmt->execute([
-            ':videojuegoId'  => $videojuegoId,
-            ':autor'  => $autor,
-            ':nota' => $nota,
-            ':comentario' => $comentario,
-        ]);
+
+        $videojuego = $this->pdo->prepare('SELECT id  FROM videojuego WHERE id = ?');
+        $videojuego->execute([(int) $videojuegoId]);
+        $videojuegoEncontrado = $videojuego->fetch();
+        if ($videojuegoEncontrado != null) {
+            $stmt = $this->pdo->prepare(
+                'INSERT INTO resena (videojuego_Id, autor, nota, comentario) VALUES (:videojuegoId, :autor, :nota, :comentario)'
+            );
+            $stmt->execute([
+                ':videojuegoId'  => $videojuegoId,
+                ':autor'  => $autor,
+                ':nota' => $nota,
+                ':comentario' => $comentario,
+            ]);
+            return true;
+        }
+
         return false;
     }
 }

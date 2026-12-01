@@ -36,11 +36,10 @@ try {
         (int) ($_POST['nota'] ?? ''),
         (string) ($_POST['comentario'] ?? '')
       );
+      header('Location: index.php');
+      exit();
     } elseif ($accion === 'preferencia') {
       $filtroPOST = $_POST['plataforma'] ?? null;
-      if ($filtroPOST === $filtro) {
-        $filtroPOST = null;
-      }
       $resenas = $repo->listarResenas($filtroPOST);
     }
   }
