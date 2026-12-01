@@ -23,6 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['nombre'] = $nombre;
         header('Location: panel.php');
         exit();
+    } else {
+        $error = 'Datos de acceso incorrectos.';
     }
 }
 // TODO: regenerar el ID, guardar los datos necesarios y redirigir.
