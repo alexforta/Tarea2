@@ -604,6 +604,9 @@
     .md\:grid {
       display: grid;
     }
+    .md\:min-h-\[40vh\] {
+      min-height: 40vh;
+    }
     .md\:min-h-\[55vh\] {
       min-height: 55vh;
     }
@@ -740,6 +743,9 @@
   .dark\:bg-gradient-to-b:where(.dark, .dark *) {
     --tw-gradient-position: to bottom in oklab;
     background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .dark\:bg-none:where(.dark, .dark *) {
+    background-image: none;
   }
   .dark\:from-indigo-900:where(.dark, .dark *) {
     --tw-gradient-from: var(--color-indigo-900);
