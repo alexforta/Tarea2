@@ -15,11 +15,7 @@ if (!is_array($datos)) {
 
 $carrito = [];
 foreach ($productos as $id => $producto) {
-    $cantidad = filter_var(
-        $datos[$id] ?? 0,
-        FILTER_VALIDATE_INT,
-        ['options' => ['min_range' => 0, 'max_range' => 20]]
-    );
+    $cantidad = $datos[$id] ;
     if ($cantidad === false) {
         http_response_code(400);
         exit('Cada cantidad debe ser un entero de 0 a 20.');
