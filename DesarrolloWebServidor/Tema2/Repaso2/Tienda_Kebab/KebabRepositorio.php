@@ -15,7 +15,7 @@ class KebabRepositorio
     {
         // COMPLETAR SOLO SQL 1: id, nombre, categoria y precio de
         // todos los productos, ordenados por nombre ascendente.
-        $sql = 'SELECT 1 WHERE 1 = 0';
+        $sql = 'SELECT id, nombre, categoria, precio FROM producto ORDER BY nombre ASC';
         return $this->pdo->query($sql)->fetchAll();
     }
 
@@ -35,7 +35,7 @@ class KebabRepositorio
     {
         // COMPLETAR SOLO SQL 3: INSERT sobre pedido, con cuatro
         // placeholders ? en el orden de los argumentos de execute().
-        $sql = 'SELECT 1 WHERE 1 = 0';
+        $sql = 'INSERT INTO pedido (cliente, producto_id, cantidad, salsa) VALUES (:cliente, :productoId, :cantidad, :salsa)';
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$cliente, $productoId, $cantidad, $salsa]);
     }
@@ -46,7 +46,7 @@ class KebabRepositorio
         // COMPLETAR SOLO SQL 4: id y cliente del pedido, nombre
         // del producto como "producto", cantidad y salsa.
         // Utilizar INNER JOIN y ordenar por id de pedido descendente.
-        $sql = 'SELECT 1 WHERE 1 = 0';
+        $sql = 'SELECT p.id, p.cliente, q.nombre AS producto, p.cantidad, p.salsa FROM pedido p INNER JOIN producto q  ON p.producto_id = q.id ORDER BY p.id DESC';
         return $this->pdo->query($sql)->fetchAll();
     }
 }

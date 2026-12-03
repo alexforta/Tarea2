@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 require_once __DIR__ . '/funciones.php';
 protegerPagina();
@@ -10,16 +11,41 @@ $repo = new KebabRepositorio(conectar());
 $productos = $repo->listarProductos();
 // Leer las dos cookies y aplicar los valores por defecto.
 // Convertir la cookie de favoritos mediante json_decode(..., true).
+$kebabSalsa = $_COOKIE['kebab_salsa'] ?? 'Yogur';
+$kebabFavoritos = json_decode($_COOKIE['kebab_favoritos'] ?? '[]', true);
 ?>
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><title>Mis preferencias</title></head>
+
+<head>
+    <meta charset="utf-8">
+    <title>Mis preferencias</title>
+</head>
+
 <body>
     <h1>Mis preferencias</h1>
     <!-- Crear formulario POST a guardar_preferencias.php.
          Salsa habitual: select name="salsa" con $salsas.
          Favoritos: una casilla por producto, name="favoritos[]" y value=id.
          Recuperar selecciones previas con las cookies. -->
+    <form action="guardar_preferencias.php" method="post">
+        <label>Salsa habitual <select name="salsa">
+                <?php foreach ($salsas as $salsa): ?>
+                    <option value="<?= $salsa ?>"><?= $salsa ?></option>
+                <?php endforeach; ?>
+            </select></label>
+            <br>
+            <p>Favoritos</p>
+            <?php foreach ($productos as $id => $producto): ?>
+                <label>
+                    <input type="checkbox" name="favoritos[]" value="<?= $producto['id'] ?>">
+                    <?= $producto['nombre'] ?>
+                </label>
+                <br>
+                <?php endforeach; ?>
+                <button type="submit">Guardar pedido</button>
+            </form>
     <p><a href="panel.php">Volver al panel</a></p>
 </body>
+
 </html>
