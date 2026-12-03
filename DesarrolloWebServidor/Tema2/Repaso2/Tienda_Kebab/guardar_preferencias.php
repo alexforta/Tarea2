@@ -19,6 +19,8 @@ $favoritosArray = array_map('intval', $favoritos);
 // Convertir los favoritos a IDs enteros, sin duplicados.
 // Crear las cookies kebab_salsa y kebab_favoritos (esta última con
 // json_encode($favoritos)) con caducidad de 7 días, path=/, httponly y samesite=Lax.
+
+//Se guarda como texto plano
 setcookie('kebab_salsa', $salsa, [
     'expires' => time() + 7 * 86400,
     'path' => '/',
@@ -26,6 +28,7 @@ setcookie('kebab_salsa', $salsa, [
     'httponly' => true,
     'samesite' => 'Lax'
 ]);
+//Lo hace con encode para que se guarde como un array
 setcookie('kebab_favoritos', json_encode($favoritosArray, JSON_THROW_ON_ERROR), [
     'expires' => time() + 7 * 86400,
     'path' => '/',

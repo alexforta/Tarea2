@@ -29,6 +29,7 @@ $kebabFavoritos = json_decode($_COOKIE['kebab_favoritos'] ?? '[]', true);
          Favoritos: una casilla por producto, name="favoritos[]" y value=id.
          Recuperar selecciones previas con las cookies. -->
     <form action="guardar_preferencias.php" method="post">
+        <!-- Desplegable -->
         <label>Salsa habitual <select name="salsa">
                 <?php foreach ($salsas as $salsa): ?>
                     <option value="<?= $salsa ?>"><?= $salsa ?></option>
@@ -36,11 +37,9 @@ $kebabFavoritos = json_decode($_COOKIE['kebab_favoritos'] ?? '[]', true);
             </select></label>
             <br>
             <p>Favoritos</p>
+            <!-- checkbock -->
             <?php foreach ($productos as $id => $producto): ?>
-                <label>
-                    <input type="checkbox" name="favoritos[]" value="<?= $producto['id'] ?>">
-                    <?= $producto['nombre'] ?>
-                </label>
+                <p><label><input type="checkbox" name="favoritos[]" value="<?= (int)$producto['id'] ?>" <?= in_array((int)$producto['id'], $kebabFavoritos, true) ? 'checked' : '' ?>><?= e((string)$producto['nombre']) ?></label></p>
                 <br>
                 <?php endforeach; ?>
                 <button type="submit">Guardar pedido</button>

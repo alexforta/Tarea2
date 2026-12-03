@@ -29,12 +29,14 @@ $kebabSalsa = $_COOKIE['kebab_salsa'] ?? 'Yogur';
          Si hay cookie válida, dejar seleccionada su salsa. -->
     <form action="guardar_pedido.php" method="post">
         <label>Cliente <input name="cliente" maxlength="24" required></label>
+        <!-- Elegir desplegable y guardar id-->
         <label>Producto <select name="producto_id">
                 <?php foreach ($productos as $producto): ?>
                     <option value="<?= $producto['id'] ?>"><?= $producto['nombre'] ?></option>
                 <?php endforeach; ?>
             </select></label>
         <label>Cantidad <input name="cantidad" type="number" min="1" max="5" required></label>
+        <!-- Elegir desplegable y poner por defecto el favorito guardado -->
         <label>Salsa <select name="salsa">
                 <?php foreach ($salsas as $salsa): ?>
                     <option
