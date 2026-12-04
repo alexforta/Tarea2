@@ -12,7 +12,7 @@ require_once __DIR__ . '/KebabRepositorio.php';
 require_once __DIR__ . '/salsas.php';
 
 // Leer los cuatro campos POST y validarlos en el servidor:
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     $cliente = $_POST['cliente'] ?? '';
     $producto_id = $_POST['producto_id'] ?? '';
     $cantidad = $_POST['cantidad'] ?? '';
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     );
     header('Location: panel.php');
     exit;
-}
+
 // cliente no vacío y hasta 60 bytes; producto_id entero positivo,
 // que exista en producto; cantidad entera 1..5;
 // salsa exactamente igual a una de $salsas.
