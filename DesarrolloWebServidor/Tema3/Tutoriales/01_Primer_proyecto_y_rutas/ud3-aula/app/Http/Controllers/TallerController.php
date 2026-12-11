@@ -28,6 +28,6 @@ class TallerController extends Controller
     }
 
     public function detalle(int $id){
-        $talleres = $this.
+        // $talleres = $this.
     }
 }
