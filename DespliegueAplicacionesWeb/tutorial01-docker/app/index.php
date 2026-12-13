@@ -22,10 +22,10 @@ $equipos = $pdo->query('SELECT * FROM equipo ORDER BY id')->fetchAll();
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Inventario del aula</title>
+    <title>Catalogo desplegado</title>
 </head>
 <body>
-    <h1>Catalogo desplegado</h1>
+    <h1>Catalogo </h1>
     <p><?= htmlspecialchars($error ?? '') ?></p>
     <form method="post">
         <input name="nombre" placeholder="Nombre" maxlength="100" required>

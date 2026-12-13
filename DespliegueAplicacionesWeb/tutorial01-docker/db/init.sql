@@ -7,5 +7,5 @@ CREATE TABLE equipo (
 INSERT INTO equipo (nombre, unidades) VALUES
     ('Portatil', 5),
     ('Monitor', 8),
-    ('Teclado', 12),
-    ('Proyector', 2);
+    ('Teclado', 12);
+
