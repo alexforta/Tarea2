@@ -7,6 +7,7 @@ class MaterialController extends Controller
     {
         return view('material.formulario');
     }
+    
     public function guardar(Request $request)
     {
         $datos = $request->validate([
