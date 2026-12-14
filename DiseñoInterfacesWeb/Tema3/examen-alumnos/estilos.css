@@ -26,6 +26,12 @@ header {
         flex-direction: column;
         align-items: center;
 
+        @media (min-width: 1024px) {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
         a {
             text-decoration: none;
             color: var(--nieve);
@@ -47,13 +53,42 @@ header {
     .inicio {
         margin-top: 5vh;
 
+        @media (min-width: 1024px) {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            padding-left: 8vh;
+            padding-right: 8vh;
+        }
+
+        @media (min-width: 1024px) {
+            .inicio-texto {
+                max-width: 70vh;
+            }
+        }
+
         div {
             display: flex;
             flex-direction: column;
             align-items: center;
 
+            @media (min-width: 1024px) {
+                justify-content: center;
+                align-items: start;
+            }
+
             div {
                 margin-bottom: 2vh;
+
+                @media (min-width: 1024px) {
+                    h1 {
+                        font-size: 9vh;
+                    }
+
+                    h2 {
+                        font-size: 9vh;
+                    }
+                }
 
                 h1 {
                     color: white;
@@ -62,6 +97,16 @@ header {
                 h2 {
                     color: var(--oro);
 
+                }
+            }
+
+            @media (min-width: 1024px) {
+                p {
+                    font-size: 3vh;
+                }
+
+                &.inicio-texto-descripcion {
+                    background-color: #26241f !important;
                 }
             }
 
@@ -112,6 +157,11 @@ header {
     }
 
     .texto-imagen {
+        @media (min-width: 1024px) {
+            display: flex;
+            justify-content: space-around;
+        }
+
         div {
             img {
                 background-color: var(--papel);
@@ -148,12 +198,18 @@ header {
 
     .estrella {
         margin-bottom: 3vh;
+
     }
 
     .texto {
         text-align: center;
         color: var(--nieve);
         font-size: 2vh;
+
+        @media (min-width: 1024px) {
+            font-size: 4vh;
+            max-width: 70vh;
+        }
     }
 }
 
@@ -161,6 +217,14 @@ header {
     padding-left: 5vh;
     padding-right: 5vh;
     background-color: #f6f1e7;
+
+    @media (min-width: 1024px) {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
     .calendario-titulo {
         padding-top: 8vh;
         padding-bottom: 8vh;
@@ -181,9 +245,16 @@ header {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 12px;
-        
+
+        @media (min-width: 1024px) {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            min-width: 70vh;
+        }
+
         /* Fondo crema */
         padding: 20px;
+
         /* background-color: red; */
         div {
             background-color: var(--pino);
@@ -193,6 +264,7 @@ header {
             padding-top: 3vh;
             padding-bottom: 3vh;
             border-radius: 19vh 19vh 0 0;
+
             &:nth-child(13) {
                 background-color: #c29b4b;
                 color: #1f3d2d;
@@ -212,45 +284,76 @@ header {
         }
     }
 }
-.talleres{
+
+.talleres {
     padding-left: 5vh;
     padding-right: 5vh;
     padding-top: 9vh;
-    background-color:var(--nieve);
+    background-color: var(--nieve);
     text-align: center;
-    .talleres-titulo{
+
+    .talleres-titulo {
         margin-bottom: 8vh;
-        h3{
+
+        h3 {
             color: var(--baya);
             font-size: 3vh;
         }
-        p{
+
+        p {
             color: var(--pino);
             font-size: 4svh;
         }
     }
-    .talleres-horario{
-        div{
+
+    .talleres-horario {
+        @media (min-width: 1024px) {
+            padding-left: 40vh;
+            padding-right: 40vh;
+        }
+
+        div {
             margin-top: 3vh;
             padding-bottom: 5vh;
-            h3{
+
+            @media (min-width: 1024px) {
+                display: grid;
+                grid-template-columns: 1fr 1fr 3fr;
+            }
+
+            h3 {
                 color: var(--baya);
             }
-            p{
+
+            p {
                 color: var(--pino);
                 font-size: 2vh;
             }
-            border-bottom: 1px  #ede5d6 solid;
+
+            @media (min-width: 1024px) {
+                span {
+                    text-align: end;
+                }
+            }
+
+            border-bottom: 1px #ede5d6 solid;
         }
     }
 }
-.formulario{
+
+.formulario {
     padding-left: 5vh;
     padding-right: 5vh;
     padding-top: 13vh;
     padding-bottom: 13vh;
     background-color: var(--nieve);
-    .formulario-div{
+
+    @media (min-width: 1024px) {
+        padding-left: 40vh;
+        padding-right: 40vh;
+    }
+
+    .formulario-div {
         background-color: var(--papel);
         border-radius: 9vh 9vh 0 0;
         min-height: 40vh;
@@ -258,18 +361,32 @@ header {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        h3{
+
+
+        h3 {
             color: var(--pino);
             font-size: 3vh;
         }
-        p{
+
+        p {
             padding-bottom: 3vh;
         }
-        form{
+
+        form {
             display: flex;
             flex-direction: column;
-            label{
-                input{
+
+            @media (min-width: 1024px) {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 3vh;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+
+            label {
+                input {
                     background-color: var(--nieve);
                     min-height: 3vh;
                     padding: 2vh 4vh 2vh 4vh;
@@ -277,7 +394,8 @@ header {
                     border-radius: 4vh;
                 }
             }
-            a{
+
+            a {
                 text-decoration: none;
                 text-align: center;
                 margin-top: 2vh;
@@ -291,7 +409,8 @@ header {
         }
     }
 }
-footer{
+
+footer {
     background-color: var(--pino);
     text-align: center;
     display: flex;
@@ -299,11 +418,18 @@ footer{
     align-items: center;
     padding-bottom: 3vh;
     padding-top: 3vh;
-    p{
+
+    @media (min-width: 1024px) {
+        display: flex;
+        justify-content: space-around;
+    }
+
+    p {
         padding-left: 2vh;
         color: white;
     }
-    .footer-titulo{
+
+    .footer-titulo {
         font-size: 4vh;
     }
 }
