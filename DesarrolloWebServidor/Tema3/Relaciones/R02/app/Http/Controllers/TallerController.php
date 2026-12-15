@@ -44,6 +44,8 @@ class TallerController extends Controller
 
     public function guardar(Request $request, int $id)
     {
+
+        // $nombre = $request->nombre;
         $taller = Catalogo::buscar($id);
         if ($taller === null) abort(404);
         $datos = $request->validate([
