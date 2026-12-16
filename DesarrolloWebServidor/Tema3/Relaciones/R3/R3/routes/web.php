@@ -1,16 +1,16 @@
 <?php
 
-// SESSION_DRIVER=database
-// CACHE_STORE=database
-// QUEUE_CONNECTION=database
-
-// php artisan make:controller RegalosController 
-
 // composer create-project laravel/laravel ud3-aula "^13.0" --no-scripts
 // cd ud3-aula
 // cp .env.example .env
 // php artisan key:generate
 // php artisan serve
+
+// SESSION_DRIVER=file
+// CACHE_STORE=file
+// QUEUE_CONNECTION=sync
+
+// php artisan make:controller RegalosController 
 
 
 use Illuminate\Support\Facades\Route;
